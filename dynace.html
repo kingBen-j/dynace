@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DynacePlus</title>
+  <meta name="description" content="Pharmacie en ligne : produits, hygiène, vitamines. Livraison rapide et conseils de nos pharmaciens." />
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#"><span class="logo-mark">🩺</span> DynacePlus</a>
+      <nav class="nav">
+        <a href="#produits">Produits</a>
+        <a href="#services">Services</a>
+        <a href="#conseils">Conseils</a>
+        <a href="#contact" class="btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Votre santé, notre priorité.</h1>
+        <p>Produits <strong>sans ordonnance</strong>, hygiène & bien-être. Des conseils fiables .</p>
+        <p><i>produit naturel pour une vie meilleur
+        </i></p>
+        <div class="actions">
+          <a class="btn" href="#produits">Voir les produits</a>
+          <a class="btn ghost" href="#contact">Parler à un vendeur</a>
+        </div>
+      </div>
+      <div class="hero-illu">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Produits pharmaceutiques">
+      </div>
+    </div>
+  </section>
+
+  <section id="produits" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Produits populaires</h2>
+        <p class="muted">Sélection OTC : hygiène, vitamines, bien-être.</p>
+      </div>
+
+      <div class="grid products">
+        <article class="card product">
+          <img src="../images/Wireframe Rocenta 02 image source-01.webp" alt="Produit">
+          <div class="card-body">
+            <a class="btn small" href="#contact">Demander</a>
+          </div>
+        </article>
+
+        <article class="card product">
+          <img src="../images/ace-brew-banner.png" alt="Produit">
+          <div class="card-body">
+            <a class="btn small" href="#contact">Demander</a>
+          </div>
+        </article>
+
+        <article class="card product">
+          <img src="../images/aceguard banner.png" alt="Produit">
+          <div class="card-body">
+            <a class="btn small" href="#contact">Demander</a>
+          </div>
+        </article>
+
+        <article class="card product">
+          <img src="../images/urbanism banner.png" alt="Produit">
+          <div class="card-body">
+            <a class="btn small" href="#contact">Demander</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Nos services</h2>
+        <p class="muted">Conseil d'usage, suivi et sensibilisation.</p>
+      </div>
+      <div class="grid features">
+        <div class="card feature">
+          <div class="card-body">
+            <h3>Conseil personnalisé</h3>
+            <p>Pas besoin d'échangez avec un pharmacien avant tout achat. <strong><i>Aucun conseil médical d’urgence.</i></strong></p>
+          </div>
+        </div>
+        <div class="card feature">
+          <div class="card-body">
+            <h3>Click & Collect</h3>
+            <p>Réservez en ligne, payez et retirez en officine. Pas de vente de médicaments sur ordonnance <strong><i>totalement BIO</i></strong>.</p>
+          </div>
+        </div>
+        <div class="card feature">
+          <div class="card-body">
+            <h3>Suivi bien-être</h3>
+            <p>contact permanent entre vendeur et client</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <h2>Contact & Réservation</h2>
+        <p>Appelez-nous ou envoyez un message pour réserver vos produits.</p>
+        <p>📞 0749343254<br>📧 </p>
+      </div>
+      <form class="contact-form" id="waForm">
+  <input type="text" name="nom" placeholder="Votre nom" required>
+  <input type="email" name="email" placeholder="Votre email" required>
+  <textarea name="message" placeholder="Votre message" required></textarea>
+  <button class="btn" type="submit">Envoyer</button>
+</form>
+
+<script>
+  // Mets ton numéro ici ⬇
+  const PHONE = "2250749343254"; 
+
+  document.getElementById("waForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nom = this.nom.value.trim();
+    const email = this.email.value.trim();
+    const message = this.message.value.trim();
+
+    const texte =
+      `📩 Nouveau message depuis le site :\n` +
+      `👤 Nom : ${nom}\n` +
+      `📧 Email : ${email}\n` +
+      `💬 Message : ${message}`;
+
+    const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(texte)}`;
+    window.open(url, "_blank");
+  });
+</script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 DynacePlus — Tous droits réservés.</p>
+    </div>
+  </footer>
+</body>
+</html>
